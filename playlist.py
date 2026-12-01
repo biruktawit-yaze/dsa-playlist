@@ -22,7 +22,7 @@ class SinglyLinkedPlaylist:
         self.tail=None
         self.current=None
         self.size=0
-    def id_check():
+    def id_check(self,song_id):
         cur = self.head
         while cur is not None:
             if cur.data.id == song_id:
