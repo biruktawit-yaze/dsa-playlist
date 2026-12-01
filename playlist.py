@@ -125,3 +125,12 @@ class SinglyLinkedPlaylist:
             song = song_play.data
             print(f"[{song.id}] {song.title} - {song.artist} ({song.album}, {song.duration}s)")
             song_play = song_play.next
+    def total_duration(self):
+        t= 0
+        current_node = self.head
+
+        while current_node is not None:
+            t += current_node.data.duration
+            current_node = current_node.next
+
+        return t
