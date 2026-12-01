@@ -114,3 +114,14 @@ class SinglyLinkedPlaylist:
 
         self.current = self.current.next
         return self.current.data
+    def display_playlist(self):
+        if self.head is None:
+            print("Playlist is empty.")
+            return
+
+        song_play = self.head
+
+        while song_play is not None:
+            song = song_play.data
+            print(f"[{song.id}] {song.title} - {song.artist} ({song.album}, {song.duration}s)")
+            song_play = song_play.next
