@@ -23,8 +23,12 @@ class SinglyLinkedPlaylist:
         self.current=None
         self.size=0
     def id_check():
-        p=SNode()
-        while p.data.id
+        cur = self.head
+        while cur is not None:
+            if cur.data.id == song_id:
+                return True
+            cur = cur.next
+        return False
     
     def add_song(self, song):
 
