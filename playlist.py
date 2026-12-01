@@ -99,3 +99,7 @@ class SinglyLinkedPlaylist:
                 matches.append(cur.data)
             cur = cur.next
         return matches
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.data
