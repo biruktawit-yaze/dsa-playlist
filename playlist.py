@@ -1,0 +1,97 @@
+class Song:
+    def __init__(self,id,title,artist,album,duration):
+        self.id=id
+        self.title=title
+        self.artist=artist
+        self.album=album
+        self.duration=duration
+        if duration<=0 or type(self.duration)== float:
+            raise ValueError
+class SNode:
+    def __init__(self,data,next=None):
+        self.data=data
+        self.next=next
+class DNode:
+    def __init__(self,data,next=None,prev=None):
+        self.data=data
+        self.prev=prev
+        self.next=next
+class SinglyLinkedPlaylist:
+    def __init__(self):
+        self.head=None
+        self.tail=None
+        self.current=None
+        self.size=0
+    def id_check():
+        p=SNode()
+        while p.data.id
+    
+    def add_song(self, song):
+
+        song=SNode(song)
+        if self.head is None: 
+            self.head=song
+            self.tail = song
+            self.current = song
+        else:
+            cur=self.head
+            while cur.next is not None:
+                cur=cur.next
+            cur.next=song
+            self.tail = song
+        self.size+=1
+    def insert_song(self, position, song):
+        if position < 0 or position > self.size:
+            raise IndexError("Position out of range")
+
+        if position == self.size:
+            self.add_song(song)
+            return
+
+        new_node = SNode(song)
+        if position == 0:
+            new_node.next = self.head
+            self.head = new_node
+        else:
+            cur = self.head
+            p = 0
+            while p < position - 1:
+                cur = cur.next
+                p += 1
+            new_node.next = cur.next
+            cur.next = new_node
+
+        self.size += 1
+    def remove_song(self, song_id):
+        prev, cur = None, self.head
+        while cur is not None and cur.data.id != song_id:
+            prev, cur = cur, cur.next
+
+        if cur is None:
+            print(f"Song ID {song_id} not found.")
+            return False
+
+        if cur == self.current:
+            if cur.next is not None:
+                self.current = cur.next
+            else:
+                self.current = prev
+
+        if cur == self.tail:
+            self.tail = prev
+
+        if prev is None:
+            self.head = cur.next
+        else:
+            prev.next = cur.next
+
+        self.size -= 1
+        return True
+    def search_song(self, title):
+        matches = []
+        cur = self.head
+        while cur is not None:
+            if cur.data.title.lower() == title.lower():
+                matches.append(cur.data)
+            cur = cur.next
+        return matches
