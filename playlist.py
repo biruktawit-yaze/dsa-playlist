@@ -134,3 +134,14 @@ class SinglyLinkedPlaylist:
             current_node = current_node.next
 
         return t
+    def reverse_playlist(self):
+        previous_node = None
+        current_node = self.head
+        self.tail = self.head
+
+        while current_node is not None:
+            next_node = current_node.next   
+            current_node.next = previous_node 
+            previous_node = current_node      
+            current_node = next_node         
+        self.head = previous_node
