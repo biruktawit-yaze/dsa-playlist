@@ -145,3 +145,104 @@ class SinglyLinkedPlaylist:
             previous_node = current_node      
             current_node = next_node         
         self.head = previous_node
+class DoublyLinkedPlaylist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
+        self.size = 0
+
+    def id_check(self, song_id):
+        current_node = self.head
+        while current_node is not None:
+            if current_node.data.id == song_id:
+                return True
+            current_node = current_node.next
+        return False
+
+    def add_song(self, song):
+        if self.id_check(song.id):
+            raise ValueError(f"Duplicate song ID: {song.id}")
+
+        new_node = DNode(song)
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+            self.current = new_node
+        else:
+            new_node.prev = self.tail
+            self.tail.next = new_node
+            self.tail = new_node
+        self.size += 1
+
+    def insert_song(self, position, song):
+        if position < 0 or position > self.size:
+            raise IndexError("Position out of range")
+
+        if position == self.size:
+            self.add_song(song)
+            return
+
+        if self.id_check(song.id):
+            raise ValueError(f"Duplicate song ID: {song.id}")
+
+        new_node = DNode(song)
+        if position == 0:
+            new_node.next = self.head
+            self.head.prev = new_node
+            self.head = new_node
+        else:
+            current_node = self.head
+            index = 0
+            while index < position - 1:
+                current_node = current_node.next
+                index += 1
+            new_node.next = current_node.next
+            new_node.prev = current_node
+            current_node.next.prev = new_node
+            current_node.next = new_node
+
+        self.size += 1
+
+    def remove_song(self, song_id):
+        current_node = self.head
+        while current_node is not None and current_node.data.id != song_id:
+            current_node = current_node.next
+
+        if current_node is None:
+            print(f"Song ID {song_id} not found.")
+            return False
+
+        if current_node == self.current:
+            if current_node.next is not None:
+                self.current = current_node.next
+            else:
+                self.current = current_node.prev
+
+        if current_node.prev is not None:
+            current_node.prev.next = current_node.next
+        else:
+            self.head = current_node.next
+
+        if current_node.next is not None:
+            current_node.next.prev = current_node.prev
+        else:
+            self.tail = current_node.prev
+
+        self.size -= 1
+        return True
+
+    def search_song(self, title):
+        matches = []
+        current_node = self.head
+        while current_node is not None:
+            if current_node.data.title.lower() == title.lower():
+                matches.append(current_node.data)
+            current_node = current_node.next
+        return matches
+
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.data
+
