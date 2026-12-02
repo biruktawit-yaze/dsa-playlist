@@ -264,4 +264,36 @@ class DoublyLinkedPlaylist:
             return self.current.data
         self.current = self.current.prev
         return self.current.data
+    def display_playlist(self):
+        if self.head is None:
+            print("Playlist is empty.")
+            return
+
+        current_node = self.head
+        while current_node is not None:
+            song = current_node.data
+            print(f"[{song.id}] {song.title} - {song.artist} ({song.album}, {song.duration}s)")
+            current_node = current_node.next
+
+    def total_duration(self):
+        total = 0
+        current_node = self.head
+        while current_node is not None:
+            total += current_node.data.duration
+            current_node = current_node.next
+        return total
+
+    def reverse_playlist(self):
+        current_node = self.head
+        self.tail = self.head
+        previous_node = None
+
+        while current_node is not None:
+            next_node = current_node.next
+            current_node.next = previous_node
+            current_node.prev = next_node
+            previous_node = current_node
+            current_node = next_node
+
+        self.head = previous_node
 
