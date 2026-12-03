@@ -316,7 +316,7 @@ class CircularSinglyLinkedPlaylist:
                 break
         return False
 
-    def add_song(self, song):
+   def add_song(self, song):
         if self.id_check(song.id):
             raise ValueError(f"Duplicate song ID: {song.id}")
 
@@ -325,14 +325,10 @@ class CircularSinglyLinkedPlaylist:
             self.head = new_node
             self.tail = new_node
             self.current = new_node
-            new_node.next = self.head
         else:
-            new_node.next = self.head
             self.tail.next = new_node
             self.tail = new_node
-
         self.size += 1
-
     def insert_song(self, position, song):
         if position < 0 or position > self.size:
             raise IndexError("Position out of range")
@@ -348,15 +344,14 @@ class CircularSinglyLinkedPlaylist:
         if position == 0:
             new_node.next = self.head
             self.head = new_node
-            self.tail.next = self.head
         else:
-            current_node = self.head
-            index = 0
-            while index < position - 1:
-                current_node = current_node.next
-                index += 1
-            new_node.next = current_node.next
-            current_node.next = new_node
+            cur = self.head
+            p = 0
+            while p < position - 1:
+                cur = cur.next
+                p += 1
+            new_node.next = cur.next
+            cur.next = new_node
 
         self.size += 1
 
