@@ -5,8 +5,8 @@ class Song:
         self.artist=artist
         self.album=album
         self.duration=duration
-        if duration<=0 or type(self.duration)== float:
-            raise ValueError
+        if type(duration) is not int or duration <= 0:
+            raise ValueError("Duration must be a positive integer (seconds)")
 class SNode:
     def __init__(self,data,next=None):
         self.data=data
@@ -31,19 +31,17 @@ class SinglyLinkedPlaylist:
         return False
     
     def add_song(self, song):
-
-        song=SNode(song)
-        if self.head is None: 
-            self.head=song
-            self.tail = song
-            self.current = song
+        if self.id_check(song.id):
+            raise ValueError(f"Duplicate song ID: {song.id}")
+        node = SNode(song)
+        if self.head is None:
+            self.head = node
+            self.tail = node
+            self.current = node
         else:
-            cur=self.head
-            while cur.next is not None:
-                cur=cur.next
-            cur.next=song
-            self.tail = song
-        self.size+=1
+            self.tail.next = node
+            self.tail = node
+        self.size += 1
     def insert_song(self, position, song):
         if position < 0 or position > self.size:
             raise IndexError("Position out of range")
@@ -51,6 +49,9 @@ class SinglyLinkedPlaylist:
         if position == self.size:
             self.add_song(song)
             return
+
+        if self.id_check(song.id):
+            raise ValueError(f"Duplicate song ID: {song.id}")
 
         new_node = SNode(song)
         if position == 0:
@@ -316,7 +317,7 @@ class CircularSinglyLinkedPlaylist:
                 break
         return False
 
-   def add_song(self, song):
+    def add_song(self, song):
         if self.id_check(song.id):
             raise ValueError(f"Duplicate song ID: {song.id}")
 
@@ -325,8 +326,10 @@ class CircularSinglyLinkedPlaylist:
             self.head = new_node
             self.tail = new_node
             self.current = new_node
+            new_node.next = new_node
         else:
             self.tail.next = new_node
+            new_node.next = self.head
             self.tail = new_node
         self.size += 1
     def insert_song(self, position, song):
@@ -344,6 +347,7 @@ class CircularSinglyLinkedPlaylist:
         if position == 0:
             new_node.next = self.head
             self.head = new_node
+            self.tail.next = new_node
         else:
             cur = self.head
             p = 0
